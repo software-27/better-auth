@@ -1,10 +1,5 @@
 import { betterAuth } from "better-auth";
-import {
-	organization,
-	passkey,
-	twoFactor,
-	validEmail,
-} from "better-auth/plugins";
+import { organization, passkey, twoFactor } from "better-auth/plugins";
 import { github } from "better-auth/social-providers";
 
 export const auth = betterAuth({
@@ -45,6 +40,5 @@ export const auth = betterAuth({
 			rpName: "BetterAuth",
 			origin: "http://localhost:3000",
 		}),
-		validEmail(),
 	],
 });
