@@ -1,5 +1,5 @@
 import fs from "fs/promises";
-import { afterAll, beforeAll, beforeEach, describe, it } from "vitest";
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 
 import { user } from "./schema";
 import { runAdapterTest } from "../../test";
@@ -36,6 +36,16 @@ describe("adapter test", async () => {
 			user,
 		},
 		provider: "pg",
+	});
+
+	it("should create schema", async () => {
+		const res = await adapter.createSchema!({
+			database: {
+				provider: "sqlite",
+				url: ":memory:",
+			},
+		});
+		expect(res.code).toMatchSnapshot("__snapshots__/adapter.drizzle");
 	});
 
 	await runAdapterTest({
